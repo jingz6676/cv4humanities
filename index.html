@@ -43,31 +43,49 @@ details{border-top:1px solid #abb0a4;padding:15px 0}
 summary{cursor:pointer;font-weight:bold}
 footer div{padding:40px 0}
 @media(max-width:800px){.hero,.grid{grid-template-columns:1fr}h1{font-size:14vw}.hero{padding:45px 0;gap:25px}figure{width:min(100%,460px);margin:auto}nav div{width:100%;justify-content:space-between;font-size:14px}nav{gap:14px}section{padding:44px 0}.row{grid-template-columns:100px auto}time{font-size:13px}.cta{font-size:15px;padding:12px 16px;margin-right:10px}body{font-size:16px}}
+
+body{background:#faf9f6;color:#192533}
+header{background:#faf9f6;color:#192533;border-bottom:1px solid #ccc}
+nav{border:0}header a:hover,em{color:#a04725}
+.cinema{height:100vh;height:100svh;position:relative;isolation:isolate;overflow:hidden;background:#142338;color:white;cursor:grab;user-select:none;touch-action:pan-y}
+video,.cinema:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cinema:before{content:'';background:linear-gradient(#04152955,#04112566 35%,#04112577 58%,#061321bb);z-index:-1}
+.title{position:absolute;width:100%;top:45%;transform:translateY(-50%);text-align:center;padding:0 4%}
+.title h1{font-size:min(13vw,190px);margin:20px 0;font-weight:400}
+.title small{color:white;letter-spacing:.22em}
+.title i{color:#ffd2a4}
+#play,#skip,#drag{position:absolute;color:white;font:15px Arial;padding:14px;background:none;border:none;cursor:pointer}
+#skip{right:3%;top:3%}#play{left:3%;top:3%}#drag{bottom:5%;left:50%;transform:translateX(-50%);line-height:1.9;text-align:center}
+#drag:after{content:'';display:block;background:white;height:4px;border-radius:4px;margin:12px auto;width:68px}
+#speakers .grid,.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 2vw}
+.people{grid-template-columns:repeat(5,minmax(0,1fr))}
+article{padding:0;border:0}
+article img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 32%;border-radius:4px;margin-bottom:19px;transition:transform .25s}
+article a:hover img{transform:translateY(-4px)}
+article h3{font:500 clamp(20px,1.8vw,29px)/1.16 Georgia;letter-spacing:-.035em}
+article p{font-size:16px;line-height:1.45}
+#speakers>.grid+aside{margin-top:30px}
+@media(max-width:850px){#speakers .grid,.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 5%}article p{font-size:14px}article aside{font-size:13px}.title .subtitle{max-width:20em;margin:auto}#team article img{border-radius:50%}}
 </style>
-<header id="top"><div class="wrap">
-<nav><a class="logo" href="#top">CV<em>4</em>H</a><div><a href="#about">About</a><a href="#speakers">Speakers</a><a href="#papers">Papers</a><a href="#program">Program</a><a href="#team">Organizers</a></div></nav>
-<div class="hero"><div>
-<small>✳ &nbsp; CVPR 2027 &nbsp; / &nbsp; First edition</small>
-<h1>CV<em>4</em>Humanities</h1>
-<p class="subtitle">Visual Understanding and Humanistic Inquiry</p>
-<p>June 2027 &nbsp; · &nbsp; Half-day workshop</p>
-<a class="cta" href="#papers">Call for papers &nbsp; ↓</a><a href="#speakers">Meet the speakers ↘</a>
-</div>
-<figure><canvas width="1000" height="940" aria-label="Illustration of a two-handled vase with a painted surface and a simulated point cloud"></canvas>
-<label for="scan"><span>Painted vase</span><span>← Drag →</span><span>Point cloud</span></label>
-<input id="scan" type="range" value="52" aria-label="Proportion of painted surface"></figure></div></div></header>
+<div id="top" class="cinema">
+<video muted playsinline loop aria-label="A classical arcade emerges from a perspective drawing"></video>
+<div class="title"><small>CVPR 2027 &nbsp; / &nbsp; June 2027</small><h1>CV<i>4</i>Humanities</h1><p class="subtitle">Visual Understanding and Humanistic Inquiry</p></div>
+<button id="play">Pause</button><a href="#home" id="skip">Skip intro ↗</a>
+<a href="#home" id="drag">↑<br>Drag up to enter</a></div>
+<header id="home"><div class="wrap">
+<nav><a class="logo" href="#top">CV<em>4</em>Humanities</a><div><a href="#about">About</a><a href="#speakers">Speakers</a><a href="#papers">Papers</a><a href="#program">Program</a><a href="#team">Organizers</a></div></nav>
+</div></header>
 <main class="wrap">
-<section id="about"><span class="tag">01 &nbsp; / &nbsp; About the workshop</span>
+<section id="speakers"><span class="tag">CVPR 2027 &nbsp; / &nbsp; Half-day workshop</span><h2>Invited speakers</h2>
+<div class="grid">
+<article><a href="https://www.dgp.toronto.edu/~hertzman/"><img referrerpolicy="no-referrer" src="https://www.dgp.toronto.edu/~hertzman/pics/portrait-small.jpg" alt="Aaron Hertzmann"><h3>Aaron Hertzmann ↗</h3></a><aside>Adobe Research</aside><p>How do artists make a flat drawing feel three-dimensional?</p></article>
+<article><a href="https://www2.cs.uky.edu/dri/w-brent-seales/"><img referrerpolicy="no-referrer" src="https://www2.cs.uky.edu/dri/wp-content/uploads/2019/05/Brent-Seales-800x800.jpg" alt="W. Brent Seales"><h3>W. Brent Seales ↗</h3></a><aside>University of Kentucky · Vesuvius Challenge</aside><p>Can we read ink inside a charred scroll without unrolling it?</p></article>
+<article><a href="https://www.cs.cornell.edu/~he93/"><img referrerpolicy="no-referrer" src="https://www.cs.cornell.edu/~he93/img/Hadar2022.JPG" alt="Hadar Averbuch-Elor"><h3>Hadar Averbuch-Elor ↗</h3></a><aside>Cornell University · Cornell Tech</aside><p>How can the shape of a cuneiform sign help us recognize a rare variant?</p></article>
+<article><a href="https://jamestompkin.com/"><img referrerpolicy="no-referrer" src="https://jamestompkin.com/assets/img/photos_JT/20230801_SIGGRAPH2023_JamesTompkin_GenFill.png" alt="James Tompkin"><h3>James Tompkin ↗</h3></a><aside>Brown University</aside><p>What can an interactive reconstruction reveal about the space in a film?</p></article>
+</div><aside>These questions introduce the speakers’ research. Talk titles will follow.</aside></section><section id="about"><span class="tag">About the workshop</span>
 <blockquote>When we reconstruct a missing fragment, how do we tell where the evidence ends and interpretation begins?</blockquote>
 <div class="grid"><div>Reading a sealed scroll, tracing a rare sign and recovering the space behind a film frame all demand choices about what counts as evidence. At CV4Humanities, computer vision researchers and humanities scholars will examine those choices together.</div>
 <div>We’ll explore how models interpret images alongside texts, how to compare competing reconstructions, and how experts can check claims against original sources. A panel will use concrete cases to shape a community white paper on research priorities and evaluation.</div></div></section>
-<section id="speakers"><span class="tag">02 &nbsp; / &nbsp; Invited speakers</span><h2>Four ways of seeing</h2>
-<div class="grid">
-<article><h3><a class="out" href="https://www.dgp.toronto.edu/~hertzman/">Aaron Hertzmann</a></h3><aside>Adobe Research</aside><p>How do artists make a flat drawing feel three-dimensional?</p></article>
-<article><h3><a class="out" href="https://www2.cs.uky.edu/dri/w-brent-seales/">W. Brent Seales</a></h3><aside>University of Kentucky · Vesuvius Challenge</aside><p>Can we read ink inside a charred scroll without unrolling it?</p></article>
-<article><h3><a class="out" href="https://www.cs.cornell.edu/~he93/">Hadar Averbuch-Elor</a></h3><aside>Cornell University · Cornell Tech</aside><p>How can the shape of a cuneiform sign help us recognize a rare variant?</p></article>
-<article><h3><a class="out" href="https://jamestompkin.com/">James Tompkin</a></h3><aside>Brown University</aside><p>What can an interactive reconstruction reveal about the space in a film?</p></article>
-</div><aside>These questions introduce the speakers’ research. Talk titles will follow.</aside></section>
 <section id="papers"><span class="tag">03 &nbsp; / &nbsp; Call for papers</span><h2>Bring a case, a method or a dataset</h2>
 <div class="grid"><div>We welcome papers and extended abstracts on visual interpretation, reconstruction and expert evaluation in the humanities. Work in progress, reusable resources and informative negative results are welcome.
 <p><b>2–4 pages</b> excluding references · CVPR 2027 format · Non-archival · Double-blind review</p>
@@ -91,59 +109,34 @@ footer div{padding:40px 0}
 <div class="row"><time>11:40</time>Panel · From evidence to research priorities</div>
 <div class="row"><time>12:35</time>Community white paper and closing remarks</div>
 <div class="row"><time>12:45</time>Workshop ends</div></section>
-<section id="team"><span class="tag">05 &nbsp; / &nbsp; Workshop team</span><h2>Organizers</h2>
-<div class="row"><a class="out" href="https://jingz6676.github.io/">Jing Zhang</a>New York University</div>
-<div class="row"><a class="out" href="https://ir0.github.io/">Iro Armeni</a>Stanford University</div>
-<div class="row"><a class="out" href="https://www.rhodeshouse.ox.ac.uk/scholar-network/rhodes-scholar-bios/rhodes-scholars-class-of-2026/helen-he/">Helen He</a>University of Oxford</div>
-<div class="row"><a class="out" href="https://zhenzhenli820.github.io/">Zhenzhen Li</a>NVIDIA</div>
-<div class="row"><a class="out" href="https://engineering.nyu.edu/faculty/chen-feng">Chen Feng</a>New York University</div>
-</section></main>
+<section id="team"><span class="tag">05 &nbsp; / &nbsp; Workshop team</span><h2>Organizers</h2><div class="people">
+<article><a href="https://jingz6676.github.io/"><img referrerpolicy="no-referrer" src="https://jingz6676.github.io/images/portrait4.jpg" alt="Jing Zhang"><h3>Jing Zhang ↗</h3></a><aside>New York University</aside></article>
+<article><a href="https://ir0.github.io/"><img referrerpolicy="no-referrer" src="https://profiles.stanford.edu/proxy/api/cap/profiles/51606/resources/profilephoto/350x350.1725047869954.jpg" alt="Iro Armeni"><h3>Iro Armeni ↗</h3></a><aside>Stanford University</aside></article>
+<article><a href="https://www.rhodeshouse.ox.ac.uk/scholar-network/rhodes-scholar-bios/rhodes-scholars-class-of-2026/helen-he/"><img referrerpolicy="no-referrer" src="https://www.rhodeshouse.ox.ac.uk/media/sfelpu2y/helen-he.jpg?width=480&height=480&format=webp&quality=70&autoorient=true&v=1dc53d238dfc960" alt="Helen He"><h3>Helen He ↗</h3></a><aside>University of Oxford</aside></article>
+<article><a href="https://zhenzhenli820.github.io/"><img referrerpolicy="no-referrer" src="https://zhenzhenli820.github.io/images/me.jpg" alt="Zhenzhen Li"><h3>Zhenzhen Li ↗</h3></a><aside>NVIDIA</aside></article>
+<article><a href="https://engineering.nyu.edu/faculty/chen-feng"><img referrerpolicy="no-referrer" src="https://engineering.nyu.edu/sites/default/files/styles/square_large_default_2x/public/2022-10/Feng_chen-2022_1.png?h=3df16bb6&itok=uS-1FD9a" alt="Chen Feng"><h3>Chen Feng ↗</h3></a><aside>New York University</aside></article>
+</div></section></main>
 <footer><div class="wrap"><a class="logo" href="#top">CV<em>4</em>Humanities ↑</a><a href="mailto:z.jing@nyu.edu">Contact Jing Zhang · z.jing@nyu.edu ↗</a></div></footer>
+
 <script>
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),slider=document.querySelector('input');
-ctx.scale(2,2);
-const vase=new Path2D('M183 50 Q250 64 317 50 L317 65 Q285 70 293 131 C300 157 379 151 375 229 C370 316 290 346 281 392 L304 404 L304 417 Q250 430 196 417 L196 404 L219 392 C210 346 130 316 125 229 C121 151 200 157 207 131 Q215 70 183 65Z');
-const handles=new Path2D('M207 93 C91 29 76 140 144 203 M293 93 C409 29 424 140 356 203');
-const clay=ctx.createLinearGradient(116,0,380,0);
-['#8e391d','#ffb270','#ef7942','#702612'].forEach((v,i)=>clay.addColorStop(i/3,v));
-const ink='#271f19';
-ctx.strokeStyle=clay;ctx.lineWidth=19;ctx.stroke(handles);
-ctx.fillStyle=clay;ctx.fill(vase);
-ctx.save();ctx.clip(vase);ctx.strokeStyle=ink;
-for(const [y,b] of [[61,5],[74,3],[119,6],[130,3],[164,6],[174,2],[210,3],[220,8],[293,9],[304,3],[334,3],[347,12],[389,8],[405,4]]){
-ctx.lineWidth=b;ctx.beginPath();ctx.moveTo(100,y);ctx.quadraticCurveTo(250,y+26,400,y);ctx.stroke()}
-ctx.fillStyle=ink;
-for(let i=-5;i<=5;i++){
-ctx.save();ctx.translate(250+i*25,206-i*i*.36);ctx.rotate(-i*.03);
-ctx.lineWidth=4;ctx.stroke(new Path2D('M-13 10V-10H7V4H-4V-3 M-13 10H13'));ctx.restore()}
-for(let i=-4;i<=4;i++){
-ctx.save();ctx.translate(250+i*29,272-i*i*.62);ctx.rotate(-i*.04);
-for(let j=-2;j<=2;j++){
-ctx.save();ctx.rotate(j*.31);ctx.beginPath();ctx.ellipse(0,-14,3,13,0,0,7);ctx.fill();ctx.restore()}
-ctx.beginPath();ctx.arc(0,5,4,0,7);ctx.fill();ctx.restore()}
-ctx.restore();ctx.beginPath();ctx.ellipse(250,50,67,9,0,0,7);ctx.fill();ctx.strokeStyle='#ffab67';ctx.lineWidth=3;ctx.stroke();
-const base=document.createElement('canvas');base.width=1000;base.height=940;base.getContext('2d').drawImage(canvas,0,0);
-const pixels=ctx.getImageData(0,0,1000,940).data;
-const dots=document.createElement('canvas');dots.width=1000;dots.height=940;
-const d=dots.getContext('2d');d.scale(2,2);
-for(let y=30;y<440;y+=3)for(let x=75;x<430;x+=3){
-const k=(y*2000+x)*4;
-if(!pixels[k+3])continue;
-const scatter=Math.random()<.055?65:2;
-d.fillStyle=pixels[k]>65?'#d8ff8b':'#629981';d.globalAlpha=.4+Math.random()*.6;
-d.fillRect(x+scatter*(Math.random()-.5),y+scatter*(Math.random()-.5),1.8,1.8)}
-function paint(){
-const x=50+4*slider.value;
-ctx.clearRect(0,0,500,470);
-ctx.fillStyle='#496054';
-for(let i=25;i<490;i+=25)for(let j=10;j<465;j+=25)ctx.fillRect(i,j,1.4,1.4);
-ctx.save();ctx.beginPath();ctx.rect(0,0,x,470);ctx.clip();ctx.drawImage(base,0,0,500,470);ctx.restore();
-ctx.save();ctx.beginPath();ctx.rect(x,0,500-x,470);ctx.clip();ctx.drawImage(dots,0,0,500,470);ctx.restore();
-ctx.fillStyle='#dcff85';ctx.fillRect(x,12,1.5,440);ctx.beginPath();ctx.arc(x,235,18,0,7);ctx.fill();
-ctx.fillStyle='#13251e';ctx.font='bold 22px Arial';ctx.textAlign='center';ctx.fillText('↔',x,242)}
-slider.oninput=paint;
-function drag(e){slider.value=(e.offsetX/canvas.clientWidth*500-50)/4;paint()}
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag(e)};
-canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))drag(e)};
-paint();
+const v=document.querySelector('video'),panel=document.querySelector('.cinema'),toggle=document.querySelector('#play');
+let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,origin=null;
+function sync(){
+ toggle.textContent=running?'Pause':'Play';
+ if(running&&scrollY<panel.offsetHeight&&v.src)v.play().catch(()=>{running=false;toggle.textContent='Play'});
+ else v.pause()
+}
+toggle.onclick=()=>{running=!running;sync()};
+fetch('arcade.txt').then(r=>r.text()).then(s=>{
+ const data=Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));
+ v.src=URL.createObjectURL(new Blob([data],{type:'video/mp4'}));sync()
+});
+new IntersectionObserver(sync).observe(panel);
+panel.onpointerdown=e=>{
+ if(e.pointerType==='touch'||e.target.closest('button,a'))return;
+ origin=e.clientY+scrollY;panel.setPointerCapture(e.pointerId)
+};
+panel.onpointermove=e=>{if(origin!==null)scrollTo(0,Math.max(0,origin-e.clientY))};
+panel.onpointerup=panel.onpointercancel=()=>{if(origin!==null){origin=null;scrollTo({top:scrollY>65?panel.offsetHeight:0,behavior:'smooth'})}};
+sync()
 </script></html>
