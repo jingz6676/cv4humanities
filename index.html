@@ -1,142 +1,147 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CV4Humanities — CVPR 2027 Workshop</title>
-<meta name="description" content="Visual Understanding and Humanistic Inquiry. A half-day CVPR 2027 workshop on art, ancient writing, reconstruction and the interpretation of visual evidence.">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f7f4e9;color:#19271f;font:17px/1.55 Arial,sans-serif}
-header,footer{background:#101e1b;color:#faf5e5}
-.wrap{width:min(90%,1250px);margin:auto}
-nav,nav div,footer div{display:flex;align-items:center;justify-content:space-between;gap:2vw;flex-wrap:wrap}
-nav{padding:22px 0;border-bottom:1px solid #ffffff40;font-size:15px}
-a{color:inherit;text-decoration:none}
-a:hover{color:#ad4421;text-decoration:underline;text-underline-offset:5px}
-header a:hover,footer a:hover{color:#dbff77}
-.logo{font: bold 24px Georgia;letter-spacing:-1px}
-em{color:#ff8454}
-.hero{display:grid;grid-template-columns:55% 45%;align-items:center;padding:48px 0 65px}
-small,label,.tag{font:13px/1.5 monospace;letter-spacing:.09em;text-transform:uppercase}
-small,label{color:#dbff77}
-h1,h2,h3,blockquote{font:normal 4rem/1 Georgia,serif;letter-spacing:-.055em;margin:0}
-h1{font-size:min(7.8vw,108px);margin:30px 0 14px}
-.subtitle{font:italic clamp(21px,2.25vw,33px)/1.2 Georgia;margin:0 0 36px}
-.cta{display:inline-block;padding:14px 23px;border-radius:32px;background:#dbff77;color:#10201c;font-weight:bold;margin:18px 20px 0 0}
-header .cta:hover{color:#101e1b;background:white}
-figure{margin:0;text-align:center}
-canvas{display:block;width:100%;touch-action:pan-y;cursor:ew-resize}
-input{width:78%;accent-color:#dbff77;cursor:ew-resize}
-label{display:flex;justify-content:space-between;width:80%;margin:auto;font-size:11px}
-section{padding:70px 0;border-bottom:1px solid #abb0a4}
-.tag{color:#99401f;display:block;margin-bottom:22px}
-blockquote,h2{font-size:clamp(38px,4.1vw,62px);max-width:970px;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 6%}
-h3{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.035em}
-article{padding:25px 0;border-top:1px solid #abb0a4}
-article p{max-width:48ch;margin-bottom:0}
-a.out:after{content:' ↗';font:18px Arial;color:#ba4c26}
-aside{color:#546057;font-size:15px;margin-top:8px}
-.row{display:grid;grid-template-columns:28% auto;padding:14px 0;border-top:1px solid #abb0a4;gap:12px}
-time{font:15px/1.7 monospace;color:#96401e}
-details{border-top:1px solid #abb0a4;padding:15px 0}
-summary{cursor:pointer;font-weight:bold}
-footer div{padding:40px 0}
-@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}h1{font-size:14vw}.hero{padding:45px 0;gap:25px}figure{width:min(100%,460px);margin:auto}nav div{width:100%;justify-content:space-between;font-size:14px}nav{gap:14px}section{padding:44px 0}.row{grid-template-columns:100px auto}time{font-size:13px}.cta{font-size:15px;padding:12px 16px;margin-right:10px}body{font-size:16px}}
-
-body{background:#faf9f6;color:#192533}
-header{background:#faf9f6;color:#192533;border-bottom:1px solid #ccc}
-nav{border:0}header a:hover,em{color:#a04725}
-.cinema{height:100vh;height:100svh;position:relative;isolation:isolate;overflow:hidden;background:#142338;color:white;cursor:grab;user-select:none;touch-action:pan-y}
-video,.cinema:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.cinema:before{content:'';background:linear-gradient(#04152955,#04112566 35%,#04112577 58%,#061321bb);z-index:-1}
-.title{position:absolute;width:100%;top:45%;transform:translateY(-50%);text-align:center;padding:0 4%}
-.title h1{font-size:min(13vw,190px);margin:20px 0;font-weight:400}
-.title small{color:white;letter-spacing:.22em}
-.title i{color:#ffd2a4}
-#play,#skip,#drag{position:absolute;color:white;font:15px Arial;padding:14px;background:none;border:none;cursor:pointer}
-#skip{right:3%;top:3%}#play{left:3%;top:3%}#drag{bottom:5%;left:50%;transform:translateX(-50%);line-height:1.9;text-align:center}
-#drag:after{content:'';display:block;background:white;height:4px;border-radius:4px;margin:12px auto;width:68px}
-#speakers .grid,.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 2vw}
-.people{grid-template-columns:repeat(5,minmax(0,1fr))}
-article{padding:0;border:0}
-article img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 32%;border-radius:4px;margin-bottom:19px;transition:transform .25s}
-article a:hover img{transform:translateY(-4px)}
-article h3{font:500 clamp(20px,1.8vw,29px)/1.16 Georgia;letter-spacing:-.035em}
-article p{font-size:16px;line-height:1.45}
-#speakers>.grid+aside{margin-top:30px}
-@media(max-width:850px){#speakers .grid,.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 5%}article p{font-size:14px}article aside{font-size:13px}.title .subtitle{max-width:20em;margin:auto}#team article img{border-radius:50%}}
-</style>
-<div id="top" class="cinema">
-<video muted playsinline loop aria-label="A classical arcade emerges from a perspective drawing"></video>
-<div class="title"><small>CVPR 2027 &nbsp; / &nbsp; June 2027</small><h1>CV<i>4</i>Humanities</h1><p class="subtitle">Visual Understanding and Humanistic Inquiry</p></div>
-<button id="play">Pause</button><a href="#home" id="skip">Skip intro ↗</a>
-<a href="#home" id="drag">↑<br>Drag up to enter</a></div>
-<header id="home"><div class="wrap">
-<nav><a class="logo" href="#top">CV<em>4</em>Humanities</a><div><a href="#about">About</a><a href="#speakers">Speakers</a><a href="#papers">Papers</a><a href="#program">Program</a><a href="#team">Organizers</a></div></nav>
-</div></header>
-<main class="wrap">
-<section id="speakers"><span class="tag">CVPR 2027 &nbsp; / &nbsp; Half-day workshop</span><h2>Invited speakers</h2>
-<div class="grid">
-<article><a href="https://www.dgp.toronto.edu/~hertzman/"><img referrerpolicy="no-referrer" src="https://www.dgp.toronto.edu/~hertzman/pics/portrait-small.jpg" alt="Aaron Hertzmann"><h3>Aaron Hertzmann ↗</h3></a><aside>Adobe Research</aside><p>How do artists make a flat drawing feel three-dimensional?</p></article>
-<article><a href="https://www2.cs.uky.edu/dri/w-brent-seales/"><img referrerpolicy="no-referrer" src="https://www2.cs.uky.edu/dri/wp-content/uploads/2019/05/Brent-Seales-800x800.jpg" alt="W. Brent Seales"><h3>W. Brent Seales ↗</h3></a><aside>University of Kentucky · Vesuvius Challenge</aside><p>Can we read ink inside a charred scroll without unrolling it?</p></article>
-<article><a href="https://www.cs.cornell.edu/~he93/"><img referrerpolicy="no-referrer" src="https://www.cs.cornell.edu/~he93/img/Hadar2022.JPG" alt="Hadar Averbuch-Elor"><h3>Hadar Averbuch-Elor ↗</h3></a><aside>Cornell University · Cornell Tech</aside><p>How can the shape of a cuneiform sign help us recognize a rare variant?</p></article>
-<article><a href="https://jamestompkin.com/"><img referrerpolicy="no-referrer" src="https://jamestompkin.com/assets/img/photos_JT/20230801_SIGGRAPH2023_JamesTompkin_GenFill.png" alt="James Tompkin"><h3>James Tompkin ↗</h3></a><aside>Brown University</aside><p>What can an interactive reconstruction reveal about the space in a film?</p></article>
-</div><aside>These questions introduce the speakers’ research. Talk titles will follow.</aside></section><section id="about"><span class="tag">About the workshop</span>
-<blockquote>When we reconstruct a missing fragment, how do we tell where the evidence ends and interpretation begins?</blockquote>
-<div class="grid"><div>Reading a sealed scroll, tracing a rare sign and recovering the space behind a film frame all demand choices about what counts as evidence. At CV4Humanities, computer vision researchers and humanities scholars will examine those choices together.</div>
-<div>We’ll explore how models interpret images alongside texts, how to compare competing reconstructions, and how experts can check claims against original sources. A panel will use concrete cases to shape a community white paper on research priorities and evaluation.</div></div></section>
-<section id="papers"><span class="tag">03 &nbsp; / &nbsp; Call for papers</span><h2>Bring a case, a method or a dataset</h2>
-<div class="grid"><div>We welcome papers and extended abstracts on visual interpretation, reconstruction and expert evaluation in the humanities. Work in progress, reusable resources and informative negative results are welcome.
-<p><b>2–4 pages</b> excluding references · CVPR 2027 format · Non-archival · Double-blind review</p>
-<details><summary>What should I include?</summary>Describe your scholarly question, where your evidence comes from, and how it shaped your method. Explain how you validated your findings, where experts contributed and what remains uncertain. Separate observations from generated hypotheses and describe access conditions for resources.</details>
-<details><summary>How will review and presentation work?</summary>Anonymize the paper, supplements and links. All authors should complete their OpenReview profiles. Each author may appear on up to ten submissions. Each paper will receive at least two reviews. All accepted contributions will have a poster slot, with selected papers also featured in short talks.</details></div>
-<div><span class="tag">Tentative dates · 2027 · Anywhere on Earth</span>
-<div class="row"><time>Feb 15</time>Submissions open</div>
-<div class="row"><time>Apr 09</time>Submission deadline</div>
-<div class="row"><time>Apr 30</time>Decisions</div>
-<div class="row"><time>May 14</time>Final versions and presenter confirmation</div>
-<p>Submissions are not yet open. The OpenReview link will appear here.</p></div></div></section>
-<section id="program"><span class="tag">04 &nbsp; / &nbsp; Preliminary program</span><h2>Half-day schedule</h2>
-<p>June 2027 · Exact date, room and local times to be confirmed.</p>
-<div class="row"><time>08:45</time>Opening remarks</div>
-<div class="row"><time>09:00</time>Aaron Hertzmann · Art and perspective</div>
-<div class="row"><time>09:25</time>W. Brent Seales · Virtual unwrapping and ink recovery</div>
-<div class="row"><time>09:50</time>Hadar Averbuch-Elor · Ancient writing</div>
-<div class="row"><time>10:15</time>Coffee and posters</div>
-<div class="row"><time>10:45</time>James Tompkin · Cinematic space</div>
-<div class="row"><time>11:10</time>Contributed paper spotlights</div>
-<div class="row"><time>11:40</time>Panel · From evidence to research priorities</div>
-<div class="row"><time>12:35</time>Community white paper and closing remarks</div>
-<div class="row"><time>12:45</time>Workshop ends</div></section>
-<section id="team"><span class="tag">05 &nbsp; / &nbsp; Workshop team</span><h2>Organizers</h2><div class="people">
-<article><a href="https://jingz6676.github.io/"><img referrerpolicy="no-referrer" src="https://jingz6676.github.io/images/portrait4.jpg" alt="Jing Zhang"><h3>Jing Zhang ↗</h3></a><aside>New York University</aside></article>
-<article><a href="https://ir0.github.io/"><img referrerpolicy="no-referrer" src="https://profiles.stanford.edu/proxy/api/cap/profiles/51606/resources/profilephoto/350x350.1725047869954.jpg" alt="Iro Armeni"><h3>Iro Armeni ↗</h3></a><aside>Stanford University</aside></article>
-<article><a href="https://www.rhodeshouse.ox.ac.uk/scholar-network/rhodes-scholar-bios/rhodes-scholars-class-of-2026/helen-he/"><img referrerpolicy="no-referrer" src="https://www.rhodeshouse.ox.ac.uk/media/sfelpu2y/helen-he.jpg?width=480&height=480&format=webp&quality=70&autoorient=true&v=1dc53d238dfc960" alt="Helen He"><h3>Helen He ↗</h3></a><aside>University of Oxford</aside></article>
-<article><a href="https://zhenzhenli820.github.io/"><img referrerpolicy="no-referrer" src="https://zhenzhenli820.github.io/images/me.jpg" alt="Zhenzhen Li"><h3>Zhenzhen Li ↗</h3></a><aside>NVIDIA</aside></article>
-<article><a href="https://engineering.nyu.edu/faculty/chen-feng"><img referrerpolicy="no-referrer" src="https://engineering.nyu.edu/sites/default/files/styles/square_large_default_2x/public/2022-10/Feng_chen-2022_1.png?h=3df16bb6&itok=uS-1FD9a" alt="Chen Feng"><h3>Chen Feng ↗</h3></a><aside>New York University</aside></article>
-</div></section></main>
-<footer><div class="wrap"><a class="logo" href="#top">CV<em>4</em>Humanities ↑</a><a href="mailto:z.jing@nyu.edu">Contact Jing Zhang · z.jing@nyu.edu ↗</a></div></footer>
-
-<script>
-const v=document.querySelector('video'),panel=document.querySelector('.cinema'),toggle=document.querySelector('#play');
-let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,origin=null;
-function sync(){
- toggle.textContent=running?'Pause':'Play';
- if(running&&scrollY<panel.offsetHeight&&v.src)v.play().catch(()=>{running=false;toggle.textContent='Play'});
- else v.pause()
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV4Humanities | CVPR 2027 Workshop</title>
+<meta name="description" content="Visual Understanding and Humanistic Inquiry. The first CV4Humanities workshop at CVPR 2027 in Seattle.">
+<style>*{box-sizing:border-box}
+:root{--ink:#18283b;--accent:#973f25;--line:#dcdad5}
+body{margin:0;color:var(--ink);font:17px/1.65 Arial,Helvetica,sans-serif;background:#fff}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+#opening{height:290vh;height:290svh}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f6efdf;isolation:isolate;text-align:center;display:grid;place-items:center;color:var(--ink)}
+#photo,canvas,.scene:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+#photo{background:center/cover}
+canvas{z-index:-2}
+.scene:after{content:'';z-index:-1;background:radial-gradient(ellipse at center,#fff9eae6 0%,#f9f1dfaa 36%,transparent 75%);opacity:var(--paper,1)}
+.scene.lit{color:white;text-shadow:0 2px 22px #1c1009}
+.scene.lit:after{background:linear-gradient(#130c0666,#10090188,#170e0555);opacity:1}
+.cover{width:100%;transition:color .3s}
+.eyebrow,#cue,#skip{font:bold 13px/1.6 Arial;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,.brand,.sub,.dates h3{font:normal 3em/1.08 Georgia,serif;margin:0;letter-spacing:-.045em}
+h1{font-size:min(13.6vw,20vh,210px);margin:2vh 0}
+i{color:var(--accent)}.lit i{color:#ffdbaf}
+.sub{font-size:clamp(22px,3vw,46px);letter-spacing:-.02em;padding:0 5%}
+#skip,#cue{position:absolute;padding:10px 18px;color:var(--ink);background:#fffaf0ec;border-radius:30px;font-size:11px;text-shadow:none}
+#skip{right:3%;top:4%}#cue{bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap}
+#bar{position:absolute;bottom:0;left:0;height:5px;background:#b85329;width:100%;transform-origin:left;transform:scaleX(0)}
+header{position:sticky;top:0;background:#fffffff5;border-bottom:1px solid var(--line);z-index:2}
+nav,main{width:min(1120px,90%);margin:auto}
+nav,.links{display:flex;align-items:center;justify-content:space-between;gap:2vw;font-size:15px;font-weight:500}
+nav{padding:22px 0}
+.brand{font-size:29px;color:var(--ink)}
+.links a{color:var(--ink)}
+section{padding:64px 0;scroll-margin-top:77px;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(38px,4vw,54px);margin-bottom:32px}
+h3{font-size:20px;line-height:1.28;margin:0 0 12px}
+#overview{display:grid;grid-template-columns:1fr 330px;align-items:start;gap:6%}
+.intro h2{margin:16px 0;font-size:clamp(40px,4.4vw,65px)}
+.intro .eyebrow,.meta{color:var(--accent)}
+.meta{font-weight:bold;font-size:16px;margin:22px 0}
+p:last-child{margin-bottom:0}
+.dates{background:#f8f5ef;border-top:3px solid #a75336;padding:27px;font-size:15px}
+.dates h3{font-size:32px}
+.note{font-size:13px;color:#565d66;margin:10px 0 20px}
+.date,.session{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.date b,.session span{min-width:64px;color:var(--accent)}
+.dates a{display:block;margin-top:15px;font-weight:bold}
+.people,.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 2%;text-align:center}
+#organizers .people{grid-template-columns:repeat(5,1fr)}
+.people img{width:min(82%,180px);aspect-ratio:1;object-fit:cover;object-position:50% 32%;border-radius:50%;transition:transform .25s}
+.people a:hover img{transform:scale(1.04)}
+.people h3{margin:12px 0 4px;font-size:19px}
+.people aside{font-size:15px;color:#505967;line-height:1.4}
+.topics{grid-template-columns:repeat(3,1fr);gap:4%;text-align:left;margin:34px 0 42px}
+.topics article{border-top:2px solid #b66a4f;padding-top:18px;font-size:16px}
+ul{padding-left:22px}li{margin-bottom:8px}
+.notice{color:var(--accent)}
+footer{background:#17283a}footer a{color:white}
+@media(max-width:900px){
+#overview,.topics{grid-template-columns:1fr;gap:26px}
+.people,#organizers .people{grid-template-columns:repeat(2,1fr)}
+nav{flex-wrap:wrap;gap:12px;padding:14px 0}.links{width:100%;font-size:13px;flex-wrap:wrap}
+section{padding:40px 0;scroll-margin-top:135px}
+body{font-size:16px}.people h3{font-size:17px}.people aside{font-size:14px}
+.eyebrow{font-size:11px}.sub{max-width:380px;margin:auto}.brand{font-size:24px}
 }
-toggle.onclick=()=>{running=!running;sync()};
-fetch('arcade.txt').then(r=>r.text()).then(s=>{
- const data=Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));
- v.src=URL.createObjectURL(new Blob([data],{type:'video/mp4'}));sync()
-});
-new IntersectionObserver(sync).observe(panel);
-panel.onpointerdown=e=>{
- if(e.pointerType==='touch'||e.target.closest('button,a'))return;
- origin=e.clientY+scrollY;panel.setPointerCapture(e.pointerId)
+@media(prefers-reduced-motion:reduce){#opening{height:100svh}.scene{position:relative}}</style>
+<body>
+<div id="opening"><div class="scene">
+<div id="photo"></div><canvas aria-hidden="true"></canvas>
+<div class="cover"><div class="eyebrow">CVPR 2027 &nbsp; · &nbsp; Seattle, WA</div>
+<h1>CV<i>4</i>Humanities</h1>
+<div class="sub">Visual Understanding and Humanistic Inquiry</div></div>
+<a id="skip" href="#home">Skip intro ↓</a><a id="cue" href="#home">Scroll to reveal <span>↓</span></a><div id="bar"></div>
+</div></div>
+<div id="home"></div>
+<header><nav><a class="brand" href="#opening">CV<i>4</i>Humanities</a><div class="links"><a href="#overview">Overview</a><a href="#speakers">Speakers</a><a href="#papers">Call for Papers</a><a href="#schedule">Program</a><a href="#organizers">Organizers</a></div></nav></header>
+<main>
+<section id="overview"><div class="intro">
+<div class="eyebrow">First CV4Humanities Workshop &nbsp; / &nbsp; <a href="https://cvpr.thecvf.com/Conferences/2027">CVPR 2027 ↗</a></div>
+<h2>Visual Understanding and Humanistic Inquiry</h2>
+<div class="meta">Seattle, Washington &nbsp; · &nbsp; June 20 or 21, 2027 &nbsp; · &nbsp; Half day</div>
+<p>How can computer vision expand humanistic inquiry, and how can the humanities inspire new methods in computer vision?</p>
+<p>CV4Humanities brings together computer vision researchers and humanities scholars studying images, texts, objects and built environments. From reading ancient manuscripts to reconstructing archaeological sites, we will examine how cultural context and incomplete evidence shape the design and evaluation of visual models.</p>
+</div>
+<aside class="dates"><h3>Important Dates</h3><div class="note">Tentative · 2027 · Anywhere on Earth</div>
+<div class="date"><b>Feb 15</b>Submissions open</div><div class="date"><b>Apr 9</b>Submission deadline</div><div class="date"><b>Apr 30</b>Decisions</div><div class="date"><b>May 14</b>Final versions due</div>
+<a href="#papers">Submission guidelines ↓</a></aside>
+</section>
+<section id="speakers"><h2>Invited Speakers</h2><div class="people"><article><a href="https://www.dgp.toronto.edu/~hertzman/"><img referrerpolicy="no-referrer" src="https://www.dgp.toronto.edu/~hertzman/pics/portrait-small.jpg" alt="Aaron Hertzmann"><h3>Aaron Hertzmann</h3></a><aside>Adobe Research</aside></article>
+<article><a href="https://www2.cs.uky.edu/dri/w-brent-seales/"><img referrerpolicy="no-referrer" src="https://www2.cs.uky.edu/dri/wp-content/uploads/2019/05/Brent-Seales-800x800.jpg" alt="W. Brent Seales"><h3>W. Brent Seales</h3></a><aside>University of Kentucky<br>Vesuvius Challenge</aside></article>
+<article><a href="https://www.cs.cornell.edu/~he93/"><img referrerpolicy="no-referrer" src="https://www.cs.cornell.edu/~he93/img/Hadar2022.JPG" alt="Hadar Averbuch-Elor"><h3>Hadar Averbuch-Elor</h3></a><aside>Cornell University · Cornell Tech</aside></article>
+<article><a href="https://jamestompkin.com/"><img referrerpolicy="no-referrer" src="https://jamestompkin.com/assets/img/photos_JT/20230801_SIGGRAPH2023_JamesTompkin_GenFill.png" alt="James Tompkin"><h3>James Tompkin</h3></a><aside>Brown University</aside></article></div></section>
+<section id="papers"><h2>Call for Papers</h2>
+<p>We invite <strong>non-archival papers and extended abstracts</strong> addressing one or more of the following themes. We welcome work in progress, datasets, evaluation methods, interdisciplinary case studies and informative negative results.</p>
+<div class="topics"><article><h3>Multimodal understanding and grounding</h3>Adapt vision-language models to specialist terminology and connect evidence across historical images, texts, objects and 3D scenes.</article>
+<article><h3>Evidence-constrained reconstruction</h3>Reassemble fragments or reconstruct lost environments. Compare plausible alternatives and show which details the surviving evidence supports.</article>
+<article><h3>Consistency checking and expert-guided autoresearch</h3>Develop systems that test interpretations against sources, identify contradictions and revise hypotheses with domain experts.</article></div>
+<h3>Submission guidelines</h3>
+<ul><li>Submit 2–4 pages in CVPR 2027 format, excluding references. Anonymize all materials, including supplements and links.</li>
+<li>Describe the scholarly question, evidence and provenance, technical contribution, expert input and validation. Distinguish observations from hypotheses and discuss uncertainty, limitations and access to resources.</li>
+<li>All authors need complete OpenReview profiles. Each author may appear on up to ten submissions. Each submission will receive at least two double-blind reviews.</li>
+<li>All accepted contributions will be presented as posters. Selected authors will also give short talks. Accepted work will not appear in the archival proceedings.</li></ul>
+<p class="notice">Submissions are not yet open. The OpenReview link will be posted here.</p></section>
+<section id="schedule"><h2>Preliminary Program</h2>
+<p>The workshop will take place on one of the two CVPR workshop days in Seattle. The date, time and room are pending confirmation.</p>
+<div class="session"><span>01</span>Opening remarks</div><div class="session"><span>02</span>Invited talks and discussion</div><div class="session"><span>03</span>Poster session and coffee break</div><div class="session"><span>04</span>Contributed paper spotlights</div><div class="session"><span>05</span>Case-led panel on evidence and validation</div><div class="session"><span>06</span>Community white paper and closing remarks</div>
+<p>The panel will examine competing interpretations of one or two cases from the community. Participants and organizers will jointly develop a white paper on research priorities, evaluation principles and opportunities for shared models, datasets and benchmarks.</p></section>
+<section id="organizers"><h2>Organizers</h2><div class="people"><article><a href="https://jingz6676.github.io/"><img referrerpolicy="no-referrer" src="https://jingz6676.github.io/images/portrait4.jpg" alt="Jing Zhang"><h3>Jing Zhang</h3></a><aside>New York University</aside></article>
+<article><a href="https://ir0.github.io/"><img referrerpolicy="no-referrer" src="https://profiles.stanford.edu/proxy/api/cap/profiles/51606/resources/profilephoto/350x350.1725047869954.jpg" alt="Iro Armeni"><h3>Iro Armeni</h3></a><aside>Stanford University</aside></article>
+<article><a href="https://www.rhodeshouse.ox.ac.uk/scholar-network/rhodes-scholar-bios/rhodes-scholars-class-of-2026/helen-he/"><img referrerpolicy="no-referrer" src="https://www.rhodeshouse.ox.ac.uk/media/sfelpu2y/helen-he.jpg?width=480&height=480&format=webp&quality=70&autoorient=true&v=1dc53d238dfc960" alt="Helen He"><h3>Helen He</h3></a><aside>University of Oxford</aside></article>
+<article><a href="https://zhenzhenli820.github.io/"><img referrerpolicy="no-referrer" src="https://zhenzhenli820.github.io/images/me.jpg" alt="Zhenzhen Li"><h3>Zhenzhen Li</h3></a><aside>NVIDIA</aside></article>
+<article><a href="https://engineering.nyu.edu/faculty/chen-feng"><img referrerpolicy="no-referrer" src="https://engineering.nyu.edu/sites/default/files/styles/square_large_default_2x/public/2022-10/Feng_chen-2022_1.png?h=3df16bb6&itok=uS-1FD9a" alt="Chen Feng"><h3>Chen Feng</h3></a><aside>New York University</aside></article></div></section>
+</main>
+<footer><nav><a href="mailto:z.jing@nyu.edu">Contact Jing Zhang · z.jing@nyu.edu</a><a href="#opening">Back to top ↑</a></nav></footer>
+<script src="cloister.js"></script>
+<script>const q=s=>document.querySelector(s),scene=q('.scene'),c=q('canvas'),ctx=c.getContext('2d'),photo=q('#photo'),im=new Image();
+im.onload=()=>{
+ const W=c.width=im.width,H=c.height=im.height;
+ ctx.filter='blur(1px)';ctx.drawImage(im,0,0);ctx.filter='none';
+ const frame=ctx.getImageData(0,0,W,H),a=frame.data,g=new Uint8Array(W*H);
+ for(let i=0;i<g.length;i++)g[i]=(a[4*i]+2*a[4*i+1]+a[4*i+2])/4;
+ for(let i=0;i<g.length;i++){
+  const x=g[i+1]-g[i-1],y=g[i+W]-g[i-W];
+  const line=Math.min(1,Math.max(0,(Math.sqrt(x*x+y*y)-6)/40));
+  const k=4*i,shade=(255-g[i])*.062+Math.random()*6;
+  a[k]=255-211*line-shade;a[k+1]=252-187*line-shade;a[k+2]=244-160*line-shade
+ }
+ ctx.putImageData(frame,0,0);photo.style.backgroundImage='url('+im.src+')';draw()
 };
-panel.onpointermove=e=>{if(origin!==null)scrollTo(0,Math.max(0,origin-e.clientY))};
-panel.onpointerup=panel.onpointercancel=()=>{if(origin!==null){origin=null;scrollTo({top:scrollY>65?panel.offsetHeight:0,behavior:'smooth'})}};
-sync()
-</script></html>
+im.src=cloister;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function draw(){
+ const h=scene.offsetHeight,t=reduced.matches?1:Math.max(0,Math.min(1,scrollY/(h*1.55)));
+ const edge=(t*148-24);
+ c.style.maskImage='linear-gradient(105deg,transparent '+(edge-23)+'%,black '+(edge+23)+'%)';
+ scene.classList.toggle('lit',t>.49);
+ q('#bar').style.transform='scaleX('+t+')';
+ q('#cue').firstChild.textContent=t>=1?'Enter workshop ':'Scroll to reveal ';
+}
+let queued=false;
+function update(){if(!queued){queued=true;requestAnimationFrame(()=>{draw();queued=false})}}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);draw();
+let start=null;
+scene.onpointerdown=e=>{if(e.pointerType==='mouse'&&!e.target.closest('a')){e.preventDefault();scene.setPointerCapture(e.pointerId);start=scrollY+e.clientY*3}};
+scene.onpointermove=e=>{if(start!==null)scrollTo(0,start-e.clientY*3)};
+scene.onpointerup=scene.onpointercancel=()=>{start=null};</script></body></html>
